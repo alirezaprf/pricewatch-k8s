@@ -1,0 +1,30 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: my-cronjob
+spec:
+  schedule: "*/3 * * * *" # Run every 3 minutes
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+            - name: my-container
+              image: pricewatch-k8s:local
+              envFrom:
+                - configMapRef:
+                    name: my-configmap
+              env:
+                - name: username
+                  valueFrom:
+                    secretKeyRef:
+                      name: db-access
+                      key: username
+                - name: password
+                  valueFrom:
+                    secretKeyRef:
+                      name: db-access
+                      key: password
+              command: ["python3"]
+              args: ["bepa.py"]
+          restartPolicy: OnFailure
