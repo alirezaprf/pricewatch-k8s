@@ -87,6 +87,8 @@ python -m pytest -q
 
 ## Project history
 
+I built this project for the **Cloud Computing course at Amirkabir University of Technology**.
+
 The original cloud computing project dates to **June 26–28, 2023**. The first three commits reconstruct selected files from ZIP metadata, grouped by the original modification day. Service credentials and private deployment configuration were excluded before import.
 
 The December 2026 edition keeps the two Python programs, subscription and history routes, PostgreSQL tables and three-minute schedule. It adds a repeatable local feed, a log sink, input checks, database fixes, a shared image and automated tests. The original external price service is outside this repository.
