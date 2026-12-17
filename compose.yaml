@@ -1,0 +1,43 @@
+x-db: &db
+  database: postgres
+  username: pricewatch
+  password: "${PW_DB_PASSWORD:?Set PW_DB_PASSWORD to a local random value}"
+  host: postgres
+  port: "5432"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: pricewatch
+      POSTGRES_PASSWORD: "${PW_DB_PASSWORD}"
+    volumes:
+      - history:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "pricewatch", "-d", "postgres"]
+      interval: 3s
+      timeout: 4s
+      retries: 20
+  api:
+    build: app
+    environment: *db
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:5000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import requests;requests.get('http://127.0.0.1:5000/ready',timeout=3).raise_for_status()"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+  worker:
+    build: app
+    command: ["python", "bepa.py"]
+    profiles: ["manual"]
+    environment: *db
+    depends_on:
+      postgres:
+        condition: service_healthy
+volumes:
+  history:

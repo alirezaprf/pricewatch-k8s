@@ -1,15 +1,17 @@
 apiVersion: batch/v1
 kind: CronJob
 metadata:
-  name: my-cronjob
+  name: pricewatch
 spec:
+  concurrencyPolicy: Forbid
   schedule: "*/3 * * * *" # Run every 3 minutes
   jobTemplate:
     spec:
+      backoffLimit: 1
       template:
         spec:
           containers:
-            - name: my-container
+            - name: bepa
               image: pricewatch-k8s:local
               envFrom:
                 - configMapRef:
@@ -27,4 +29,4 @@ spec:
                       key: password
               command: ["python3"]
               args: ["bepa.py"]
-          restartPolicy: OnFailure
+          restartPolicy: Never

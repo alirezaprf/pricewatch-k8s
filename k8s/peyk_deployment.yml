@@ -15,6 +15,11 @@ spec:
       containers:
         - name: peyk
           image: pricewatch-k8s:local
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 5000
+            periodSeconds: 3
           envFrom:
             - configMapRef:
                 name: my-configmap
@@ -30,4 +35,4 @@ spec:
                   name: db-access
                   key: password
           ports:
-            - containerPort: 5432
+            - containerPort: 5000
