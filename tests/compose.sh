@@ -4,7 +4,7 @@ api=http://127.0.0.1:8080
 for i in 1 2; do
   curl -fsS -d 'email=demo@example.invalid&coin=DEMO&pchange=25' "$api/sub"
 done
-poll() { docker compose run --rm --no-deps worker; }
+poll() { docker compose run --rm -T --no-deps worker | grep -E '^(PRICE|ALERT) '; }
 first=$(poll)
 second=$(poll)
 third=$(poll)

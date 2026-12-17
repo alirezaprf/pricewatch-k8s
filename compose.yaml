@@ -19,6 +19,7 @@ services:
       timeout: 4s
       retries: 20
   api:
+    image: pricewatch-k8s:local
     build: app
     environment: *db
     depends_on:
@@ -32,7 +33,7 @@ services:
       timeout: 5s
       retries: 20
   worker:
-    build: app
+    image: pricewatch-k8s:local
     command: ["python", "bepa.py"]
     profiles: ["manual"]
     environment: *db
